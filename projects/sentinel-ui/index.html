@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="MSK SentinelUI — an interactive cybersecurity dashboard simulation.">
+  <title>MSK SentinelUI | Security Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">MSK</span><span><b>SENTINEL</b><small>SECURITY CONSOLE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span>◈</span> Overview</a>
+        <a class="nav-item" href="#protection"><span>⌁</span> Protection</a>
+        <a class="nav-item" href="#activity"><span>▤</span> Activity log</a>
+        <a class="nav-item" href="#quarantine"><span>⬡</span> Quarantine <i id="quarantineNavCount">0</i></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="simulation-tag"><span></span> SIMULATION MODE</div>
+        <p>This is a portfolio demonstration. It does not scan or protect your actual device.</p>
+        <div class="sidebar-footer">MSK DIGITAL SYSTEMS <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">SECURITY OPERATIONS / OVERVIEW</div><h1>Command Center</h1></div>
+        <div class="top-actions"><span class="live-pill"><i></i> SYSTEM ONLINE</span><div class="avatar">MSK</div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><div class="eyebrow">TUESDAY, 29 DECEMBER 2026</div><h2>Your digital perimeter, <em>at a glance.</em></h2><p>Monitor simulated security events and explore the SentinelUI interface.</p></div>
+        <button class="btn btn-primary" id="quickScan"><span>⌕</span> Run quick scan</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>PROTECTION STATUS</span><span class="stat-icon">◈</span></div><div class="stat-value good" id="protectionStatus">ACTIVE</div><div class="stat-foot"><span class="dot-green"></span> Interface operational</div></article>
+        <article class="stat-card"><div class="stat-top"><span>THREATS DETECTED</span><span class="stat-icon">⌁</span></div><div class="stat-value" id="threatCount">03</div><div class="stat-foot">In this demo session</div></article>
+        <article class="stat-card"><div class="stat-top"><span>FILES SCANNED</span><span class="stat-icon">▧</span></div><div class="stat-value" id="filesScanned">1,284</div><div class="stat-foot">Simulated scan history</div></article>
+        <article class="stat-card"><div class="stat-top"><span>LAST SCAN</span><span class="stat-icon">◷</span></div><div class="stat-value small-value" id="lastScan">Today, 09:42</div><div class="stat-foot">No device access required</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel scan-panel" id="protection">
+          <div class="panel-heading"><div><div class="eyebrow">PROTECTION ENGINE</div><h3>Security scan</h3></div><span class="subtle-badge">DEMO ENGINE</span></div>
+          <div class="scan-visual">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="scan-core"><span>⌁</span><b id="scanPercent">100%</b><small id="scanState">READY</small></div>
+          </div>
+          <div class="scan-progress"><div id="progressBar"></div></div>
+          <div class="scan-status"><span id="scanMessage">System is ready for a simulated scan.</span><span id="scanFiles">1,284 / 1,284</span></div>
+          <button class="btn btn-primary scan-button" id="fullScan">Start full system scan <span>→</span></button>
+          <div class="scan-note">Scans are simulated locally in your browser. No files are read, uploaded, or modified.</div>
+        </article>
+
+        <article class="panel" id="activity">
+          <div class="panel-heading"><div><div class="eyebrow">LIVE TELEMETRY</div><h3>Security activity</h3></div><span class="live-pill"><i></i> LIVE FEED</span></div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-item"><span class="activity-symbol safe">✓</span><div><b>Protection services initialized</b><small>Sentinel interface is ready</small></div><time>09:42:18</time></div>
+            <div class="activity-item"><span class="activity-symbol warn">!</span><div><b>Suspicious file pattern flagged</b><small>Demo event · heuristic simulation</small></div><time>09:41:52</time></div>
+            <div class="activity-item"><span class="activity-symbol safe">✓</span><div><b>Firewall status checked</b><small>Demo status: enabled</small></div><time>09:40:31</time></div>
+            <div class="activity-item"><span class="activity-symbol info">↻</span><div><b>Security definitions refreshed</b><small>Local interface simulation</small></div><time>09:38:07</time></div>
+          </div>
+          <button class="text-button" id="clearActivity">Clear activity log ↗</button>
+        </article>
+      </section>
+
+      <section class="panel lower-panel" id="quarantine">
+        <div class="panel-heading"><div><div class="eyebrow">THREAT MANAGEMENT</div><h3>Detected items</h3></div><span class="subtle-badge" id="quarantineCount">03 ITEMS</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ITEM / SIGNATURE</th><th>RISK LEVEL</th><th>DETECTION SOURCE</th><th>STATUS</th><th></th></tr></thead>
+          <tbody id="threatTable">
+            <tr><td><span class="file-icon">▤</span><span class="file-name">suspicious_script.js</span><small class="file-path">/Downloads/demo/</small></td><td><span class="risk high">HIGH</span></td><td>Heuristic analysis</td><td><span class="status-tag">Detected</span></td><td><button class="row-action" data-action="quarantine">Quarantine</button></td></tr>
+            <tr><td><span class="file-icon">▤</span><span class="file-name">unknown_payload.bin</span><small class="file-path">/Temp/sample/</small></td><td><span class="risk medium">MEDIUM</span></td><td>Pattern matching</td><td><span class="status-tag">Detected</span></td><td><button class="row-action" data-action="quarantine">Quarantine</button></td></tr>
+            <tr><td><span class="file-icon">▤</span><span class="file-name">macro_sample.docm</span><small class="file-path">/Documents/demo/</small></td><td><span class="risk high">HIGH</span></td><td>Macro inspection</td><td><span class="status-tag">Detected</span></td><td><button class="row-action" data-action="quarantine">Quarantine</button></td></tr>
+          </tbody></table>
+        </div>
+        <p class="table-disclaimer">All filenames and detections above are fictional sample data created for this interface demo.</p>
+      </section>
+      <footer class="footer"><span>© 2026 MSK SENTINELUI</span><span>BUILT FOR DEMONSTRATION <b>•</b> NOT REAL SECURITY SOFTWARE</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
