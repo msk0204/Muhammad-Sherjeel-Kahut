@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>MSK Password Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MSK Password Studio home"><span class="monogram">MSK</span><span>MSK <i>TOOLS</i></span></a>
+      <span class="secure"><span class="dot"></span> LOCAL GENERATION · NO DATA SENT</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PERSONAL SECURITY TOOLKIT</p>
+      <h1>Password <em>Studio</em></h1>
+      <p class="sub">Create strong, unique passwords in seconds. Everything runs locally in your browser.</p>
+    </section>
+
+    <section class="workspace" aria-label="Password generator">
+      <div class="panel main-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR PASSWORD</p><h2>Generator</h2></div><span class="shield">◆</span></div>
+        <div class="output-wrap">
+          <output id="password" class="password" aria-live="polite">Click generate to begin</output>
+          <button id="copy" class="icon-button" type="button" title="Copy password" aria-label="Copy password">▢</button>
+        </div>
+        <div class="strength-row"><span>STRENGTH</span><strong id="strength-label">Not generated</strong></div>
+        <div class="strength-track"><span id="strength-bar"></span></div>
+        <div class="controls">
+          <div class="length-head"><label for="length">Password length</label><output id="length-value">20</output></div>
+          <input id="length" type="range" min="8" max="64" value="20">
+          <div class="range-labels"><span>8 characters</span><span>64 characters</span></div>
+          <div class="options">
+            <label class="option"><input id="upper" type="checkbox" checked><span class="check"></span><span><b>Uppercase</b><small>A–Z</small></span></label>
+            <label class="option"><input id="lower" type="checkbox" checked><span class="check"></span><span><b>Lowercase</b><small>a–z</small></span></label>
+            <label class="option"><input id="numbers" type="checkbox" checked><span class="check"></span><span><b>Numbers</b><small>0–9</small></span></label>
+            <label class="option"><input id="symbols" type="checkbox" checked><span class="check"></span><span><b>Symbols</b><small>!@#$…</small></span></label>
+          </div>
+          <label class="option exclude-option"><input id="exclude" type="checkbox"><span class="check"></span><span><b>Exclude ambiguous characters</b><small>Removes O, 0, l, 1, I</small></span></label>
+        </div>
+        <button id="generate" class="generate" type="button">Generate password <span>↗</span></button>
+        <p id="notice" class="notice" role="status">Your password is generated on this device and is never uploaded.</p>
+      </div>
+
+      <aside class="panel side-panel">
+        <p class="eyebrow">QUICK ACTIONS</p>
+        <h2>Make it yours.</h2>
+        <p class="side-copy">Tune the length and character sets, then generate a password that fits your needs.</p>
+        <div class="stat"><span>Maximum length</span><strong>64 chars</strong></div>
+        <div class="stat"><span>Generation</span><strong>Browser-native</strong></div>
+        <div class="stat"><span>Privacy</span><strong><span class="green">●</span> On-device</strong></div>
+        <div class="tip"><span class="tip-icon">✦</span><div><b>Security tip</b><p>Use a different password for every account. Store them in a reputable password manager.</p></div></div>
+        <div class="footer-mark">MSK <span>·</span> PASSWORD STUDIO <small>INDEPENDENT PROJECT DEMO</small></div>
+      </aside>
+    </section>
+    <footer>© <span id="year"></span> MSK · PASSWORD STUDIO <span>BUILT FOR THE WEB</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
