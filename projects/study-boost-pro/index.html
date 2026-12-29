@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0c">
+<meta name="description" content="Study Boost Pro — a premium student productivity workspace by MSK.">
+<title>Study Boost Pro | MSK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <a class="brand" href="#"><span class="brand-mark">MSK</span><span><b>STUDY BOOST</b><small>PRO WORKSPACE</small></span></a>
+ <div class="side-caption">YOUR WORKSPACE</div>
+ <nav id="navigation">
+  <button class="nav active" data-view="dashboard"><span>◫</span> Overview</button>
+  <button class="nav" data-view="subjects"><span>▦</span> My subjects</button>
+  <button class="nav" data-view="tasks"><span>☷</span> Task planner <i id="taskBadge">0</i></button>
+  <button class="nav" data-view="flashcards"><span>▤</span> Flashcards</button>
+  <button class="nav" data-view="quiz"><span>◎</span> Quick quiz</button>
+  <button class="nav" data-view="focus"><span>◷</span> Focus room</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="streak-card"><span class="streak-icon">✦</span><div><b id="streakCount">1 day</b><small>YOUR LEARNING STREAK</small></div></div>
+ <p>Your progress is saved in this browser, on this device.</p><div class="side-foot">MSK DIGITAL SYSTEMS <span>v1.0</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">STUDENT WORKSPACE / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Good to see you.</h1></div><div class="top-right"><div class="today" id="todayLabel">TODAY</div><div class="user-chip"><span>MSK</span><b>STUDENT</b></div></div></header>
+
+<section class="view active" id="view-dashboard">
+ <div class="hero"><div><div class="eyebrow gold">YOUR PERSONAL STUDY COMMAND CENTER</div><h2>Make every session<br><em>count.</em></h2><p>Plan smarter, stay consistent, and turn small study sessions into real progress.</p><button class="btn primary" data-go="tasks">Plan your day <span>↗</span></button></div><div class="hero-art"><div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-center"><span>MSK</span><b>FOCUS</b><small>MODE</small></div><div class="floating-note note-one">✦ <span>STAY CONSISTENT</span></div><div class="floating-note note-two">01 / PROGRESS</div></div></div>
+ <div class="metrics">
+  <article class="metric"><div class="metric-head">TASKS COMPLETED <span>✓</span></div><strong id="doneMetric">0</strong><small>Across your planner</small></article>
+  <article class="metric"><div class="metric-head">STUDY TIME <span>◷</span></div><strong id="timeMetric">0<span class="unit">m</span></strong><small>Total focus time recorded</small></article>
+  <article class="metric"><div class="metric-head">FLASHCARDS <span>▤</span></div><strong id="cardMetric">0</strong><small>Cards in your collection</small></article>
+  <article class="metric"><div class="metric-head">QUIZ ACCURACY <span>◎</span></div><strong id="accuracyMetric">—</strong><small>From completed quizzes</small></article>
+ </div>
+ <div class="dash-grid"><article class="panel"><div class="panel-title"><div><div class="eyebrow">YOUR PLAN</div><h3>Today's priorities</h3></div><button class="quiet" data-go="tasks">View planner ↗</button></div><div id="todayTasks" class="priority-list"><div class="empty">No tasks yet. Add your first priority in the task planner.</div></div></article>
+ <article class="panel"><div class="panel-title"><div><div class="eyebrow">STUDY BREAKDOWN</div><h3>Subject overview</h3></div><button class="quiet" data-go="subjects">Manage ↗</button></div><div id="subjectOverview" class="subject-bars"><div class="empty">Add subjects to see your study workspace take shape.</div></div></article></div>
+ <div class="quote-strip"><span>“</span><p>Consistency beats intensity when intensity doesn't last.</p><small>— YOUR DAILY REMINDER</small></div>
+</section>
+
+<section class="view" id="view-subjects">
+ <div class="section-intro"><div><div class="eyebrow gold">BUILD YOUR KNOWLEDGE BASE</div><h2>My subjects</h2><p>Keep your learning organized by subject.</p></div><button class="btn primary" id="addSubjectBtn">＋ Add subject</button></div>
+ <div class="subject-grid" id="subjectGrid"></div>
+</section>
+
+<section class="view" id="view-tasks">
+ <div class="section-intro"><div><div class="eyebrow gold">PLAN. PRIORITIZE. COMPLETE.</div><h2>Task planner</h2><p>Break big goals into small, finishable actions.</p></div></div>
+ <div class="panel form-panel"><div class="panel-title"><div><div class="eyebrow">NEW TASK</div><h3>Add to your plan</h3></div><span class="form-mark">01</span></div>
+ <form id="taskForm" class="task-form"><label class="wide">TASK TITLE<input id="taskTitle" maxlength="90" placeholder="e.g. Revise chapter 3 numericals" required></label><label>SUBJECT<select id="taskSubject"><option value="">General study</option></select></label><label>PRIORITY<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label><label>DUE DATE<input id="taskDate" type="date"></label><button class="btn primary submit-task">Add task <span>＋</span></button></form></div>
+ <div class="panel list-panel"><div class="panel-title"><div><div class="eyebrow">YOUR COMMITMENTS</div><h3>All tasks</h3></div><div class="filter-tabs"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="open">Pending</button><button class="filter" data-filter="done">Completed</button></div></div><div id="taskList"></div></div>
+</section>
+
+<section class="view" id="view-flashcards">
+ <div class="section-intro"><div><div class="eyebrow gold">ACTIVE RECALL SYSTEM</div><h2>Flashcards</h2><p>Test what you know. Don't just reread it.</p></div><button class="btn primary" id="addCardBtn">＋ Create card</button></div>
+ <div class="flash-layout"><div class="panel flash-panel"><div class="flash-top"><span class="eyebrow">RECALL SESSION</span><span id="flashCounter">0 / 0</span></div><div class="flashcard" id="flashcard"><div class="flash-empty">Create a flashcard to begin your recall session.</div></div><div class="flash-controls"><button class="btn secondary" id="prevCard">← Previous</button><button class="btn primary" id="flipCard">Reveal answer</button><button class="btn secondary" id="nextCard">Next →</button></div><div class="flash-hint">TIP: Try answering from memory before revealing the back.</div></div><div class="panel deck-panel"><div class="panel-title"><div><div class="eyebrow">YOUR COLLECTION</div><h3>Card library</h3></div><span class="count-pill" id="deckCount">0 CARDS</span></div><div id="deckList" class="deck-list"></div></div></div>
+</section>
+
+<section class="view" id="view-quiz">
+ <div class="section-intro"><div><div class="eyebrow gold">CHECK YOUR UNDERSTANDING</div><h2>Quick quiz</h2><p>Short practice rounds with instant feedback.</p></div></div>
+ <div class="quiz-layout"><div class="panel quiz-panel"><div class="quiz-head"><span class="eyebrow">GENERAL KNOWLEDGE / STUDY SKILLS</span><span id="quizProgress">READY</span></div><div id="quizContent"><div class="quiz-start"><div class="quiz-emblem">◎</div><h3>Ready to challenge yourself?</h3><p>Take a 5-question practice round. Your score will be saved in your study stats.</p><button class="btn primary" id="startQuiz">Start quiz <span>→</span></button></div></div></div><aside class="panel quiz-aside"><div class="eyebrow">RECENT PERFORMANCE</div><h3>Your quiz history</h3><div id="quizHistory" class="history-list"><div class="empty">Your completed quiz results will appear here.</div></div></aside></div>
+</section>
+
+<section class="view" id="view-focus">
+ <div class="section-intro"><div><div class="eyebrow gold">PROTECT YOUR ATTENTION</div><h2>Focus room</h2><p>One task. One session. No unnecessary distractions.</p></div></div>
+ <div class="focus-layout"><div class="panel timer-panel"><div class="eyebrow">POMODORO FOCUS TIMER</div><div class="timer-modes"><button class="mode active" data-minutes="25">Focus · 25m</button><button class="mode" data-minutes="5">Short break · 5m</button><button class="mode" data-minutes="15">Long break · 15m</button></div><div class="timer-ring" id="timerRing"><div><strong id="timerDisplay">25:00</strong><small id="timerLabel">READY TO FOCUS</small></div></div><div class="timer-actions"><button class="btn primary" id="timerStart">Start session</button><button class="btn secondary" id="timerReset">Reset</button></div><p class="timer-note">Completed focus sessions are added to your study time. Breaks are not counted.</p></div><div class="panel focus-side"><div class="eyebrow">SESSION GUIDE</div><h3>Work with intention.</h3><div class="guide-step"><b>01</b><div><strong>Choose one outcome</strong><small>Decide exactly what you want to finish.</small></div></div><div class="guide-step"><b>02</b><div><strong>Remove distractions</strong><small>Keep only the materials you need.</small></div></div><div class="guide-step"><b>03</b><div><strong>Take your break</strong><small>Rest, reset, and return with energy.</small></div></div><div class="focus-stat"><span>FOCUS MINUTES RECORDED</span><b id="focusTotal">0 min</b></div></div></div>
+</section>
+<footer class="footer"><span>© 2026 MSK STUDY BOOST PRO</span><span>YOUR DATA STAYS IN THIS BROWSER <b>•</b> BUILT FOR LEARNING</span></footer>
+</main></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div><script src="script.js"></script>
+</body></html>
