@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10"><meta name="description" content="MSK DataLens — a private, browser-based data analysis studio.">
+<title>MSK DataLens — Data Intelligence Studio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#top"><span class="brand-mark">D</span><span><b>MSK <em>DataLens</em></b><small>DATA INTELLIGENCE STUDIO</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-view="overview"><span>◫</span> Overview</button>
+  <button class="nav" data-view="explorer"><span>▦</span> Data explorer</button>
+  <button class="nav" data-view="insights"><span>⌁</span> Insights</button>
+  <button class="nav" data-view="cleaner"><span>✧</span> Data cleaning</button>
+  <div class="side-bottom"><div class="privacy"><span class="pulse"></span><div><b>Private workspace</b><small>Your data stays in this browser.</small></div></div><div class="side-foot">DESIGNED & BUILT BY<br><b>MUHAMMAD SHERJEEL KAHUT</b></div></div>
+</aside>
+<main id="top" class="main">
+<header class="topbar"><div><div class="eyebrow">WORKSPACE / <span id="crumb">OVERVIEW</span></div><h1 id="page-title">Data overview</h1></div><div class="top-actions"><span class="local-pill"><i></i> LOCAL PROCESSING</span><button class="btn btn-primary" id="import-top">＋ Import dataset</button><input id="file-input" type="file" accept=".csv,text/csv" hidden></div></header>
+<section id="welcome" class="welcome"><div class="welcome-copy"><div class="eyebrow gold">YOUR DATA. DECODED.</div><h2>Turn raw data into<br><span>clear decisions.</span></h2><p>Import a CSV dataset to explore patterns, uncover data quality issues and build a cleaner picture of what matters.</p><div class="welcome-actions"><button class="btn btn-primary" id="import-main">Import a CSV file <b>↗</b></button><button class="btn btn-quiet" id="sample-btn">Explore sample dataset</button></div><div class="micro-note"><span>◇</span> No account. No upload. Your data never leaves this device.</div></div><div class="welcome-art"><div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core"><span>DL</span><small>INSIGHT ENGINE</small></div><div class="float-card card-a"><small>DATA QUALITY</small><b>01 <i>→</i></b><span>Ready to inspect</span></div><div class="float-card card-b"><small>ANALYSIS MODE</small><b>LIVE <i>●</i></b><span>Client-side engine</span></div></div></section>
+<section id="workspace" class="hidden">
+<div class="dataset-strip"><div class="dataset-icon">▤</div><div class="dataset-meta"><b id="dataset-name">Dataset</b><small id="dataset-meta">CSV · 0 rows · 0 columns</small></div><div class="dataset-actions"><button class="btn btn-quiet btn-small" id="replace-btn">Replace dataset</button><button class="btn btn-outline btn-small" id="export-btn">↓ Export CSV</button></div></div>
+<div class="metric-grid">
+ <article class="metric"><div class="metric-top">TOTAL RECORDS <span>↗</span></div><strong id="m-rows">0</strong><small>Rows in this dataset</small></article>
+ <article class="metric"><div class="metric-top">DATA FIELDS <span>▦</span></div><strong id="m-cols">0</strong><small>Detected columns</small></article>
+ <article class="metric"><div class="metric-top">MISSING VALUES <span>◌</span></div><strong id="m-missing">0</strong><small id="missing-sub">Empty cells detected</small></article>
+ <article class="metric"><div class="metric-top">DUPLICATE ROWS <span>⧉</span></div><strong id="m-duplicates">0</strong><small>Exact row matches</small></article>
+</div>
+<div class="section-head"><div><div class="eyebrow">AT A GLANCE</div><h2>Dataset intelligence</h2></div><span class="updated" id="updated-label">Analysis complete</span></div>
+<div class="overview-grid"><article class="panel chart-panel"><div class="panel-head"><div><h3>Distribution snapshot</h3><p id="chart-caption">A quick look at your dataset</p></div><span class="panel-tag">AUTO-SELECTED</span></div><div class="chart-wrap"><canvas id="main-chart" height="230"></canvas><div id="chart-empty" class="chart-empty hidden">Not enough numeric or categorical data to chart.</div></div></article><article class="panel quality-panel"><div class="panel-head"><div><h3>Data quality</h3><p>Completeness across all fields</p></div><span class="quality-score" id="quality-score">—</span></div><div class="quality-ring-wrap"><div class="quality-ring" id="quality-ring"><div><b id="quality-percent">—</b><small>COMPLETE</small></div></div></div><div class="quality-legend"><div><i class="dot gold-dot"></i><span>Filled cells</span><b id="filled-count">0</b></div><div><i class="dot grey-dot"></i><span>Missing cells</span><b id="missing-count">0</b></div></div></article></div>
+<div class="section-head lower-head"><div><div class="eyebrow">STRUCTURE</div><h2>Field profile</h2></div><button class="text-button" data-goto="explorer">Explore all records →</button></div>
+<div class="panel field-panel"><div class="table-scroll"><table><thead><tr><th>FIELD NAME</th><th>DETECTED TYPE</th><th>FILLED</th><th>MISSING</th><th>UNIQUE VALUES</th></tr></thead><tbody id="field-body"></tbody></table></div></div>
+</section>
+<section id="empty-state" class="empty-state hidden"><div class="empty-icon">▤</div><h2>Your workspace is ready</h2><p>Import a CSV or load the sample dataset to begin analysing.</p><button class="btn btn-primary" id="empty-import">Import dataset</button></section>
+<section id="explorer-view" class="view-section hidden"><div class="view-toolbar"><div><h2>Explore records</h2><p>Search and inspect the rows in your dataset.</p></div><div class="explorer-controls"><input id="table-search" class="search-input" placeholder="⌕  Search all fields..."><select id="page-size" class="select"><option>10</option><option>25</option><option>50</option></select></div></div><div class="panel field-panel"><div class="table-scroll"><table><thead id="data-head"></thead><tbody id="data-body"></tbody></table></div><div class="table-footer"><span id="table-count">0 records</span><div><button class="btn btn-quiet btn-small" id="prev-page">← Previous</button><span id="page-label">1 / 1</span><button class="btn btn-quiet btn-small" id="next-page">Next →</button></div></div></div></section>
+<section id="insights-view" class="view-section hidden"><div class="view-toolbar"><div><h2>Automated insights</h2><p>Patterns and signals detected from the current dataset.</p></div></div><div id="insight-cards" class="insight-grid"></div></section>
+<section id="cleaner-view" class="view-section hidden"><div class="view-toolbar"><div><h2>Data cleaning studio</h2><p>Prepare a cleaner dataset before exporting. Original import remains unchanged until you apply a change.</p></div></div><div class="clean-grid"><article class="panel clean-card"><div class="clean-icon">⧉</div><h3>Remove duplicate rows</h3><p>Keep the first occurrence of each exact matching row.</p><b id="clean-dup-count">0 duplicates found</b><button class="btn btn-primary btn-small" id="remove-dupes">Remove duplicates</button></article><article class="panel clean-card"><div class="clean-icon">◌</div><h3>Remove completely empty rows</h3><p>Remove records where every field is blank.</p><b id="clean-empty-count">0 empty rows found</b><button class="btn btn-primary btn-small" id="remove-empty">Remove empty rows</button></article><article class="panel clean-card"><div class="clean-icon">↓</div><h3>Export cleaned data</h3><p>Download your current working dataset as a CSV file.</p><b id="clean-row-count">0 rows ready</b><button class="btn btn-outline btn-small" id="clean-export">Download CSV</button></article></div><div class="notice"><b>Non-destructive workflow</b><span>Changes apply to the in-browser working copy. Re-import your original file to start over.</span></div></section>
+<footer class="footer"><span>MSK DATALENS <i>•</i> VERSION 1.0</span><span>BUILT FOR CLARITY, POWERED BY CURIOSITY.</span></footer>
+</main></div><div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
