@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-GITHUB-USERNAME.github.io/sitemap.xml
+Sitemap: https://msk0204.github.io/Muhammad-Sherjeel-Kahut/sitemap.xml
